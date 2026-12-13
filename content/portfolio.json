@@ -194,23 +194,23 @@
           "equipe": "En binôme avec Victor Bulliard",
           "encadrant": "Pierre-Yves Rohan",
           "periode": "Sept. – déc. 2026",
-          "resume": "Les pieds prothétiques qui donnent la meilleure marche sont des lames en carbone. Ils fonctionnent très bien, mais ils coûtent cher, et un enfant change de pointure environ tous les six mois. L'idée du projet est simple : si le pied est imprimé en 3D, changer de taille revient à changer un paramètre. Au Bloc 1, on est passés du besoin à un premier pied dimensionné, modélisé et simulé. Le Bloc 2 doit le transformer en vraie pièce et le tester.",
+          "resume": "Les pieds prothétiques qui donnent la meilleure marche sont des lames en carbone. Ils fonctionnent très bien, mais ils coûtent cher, et un enfant change de pointure environ tous les six mois. L'idée du projet est simple : si le pied est imprimé en 3D, changer de taille revient à changer un paramètre. Au Bloc 1, on est passés du besoin à un premier pied dimensionné, imprimé et testé. Au Bloc 2, on a calé nos calculs sur l'essai, redessiné le pied autour d'une butée, et le pied final tient ses objectifs : 8,24° mesurés à 270 N et 1 080 N sans rupture.",
           "chiffres": [
             {
               "valeur": "27 kg",
               "label": "masse de l'enfant visé (pointure 35)"
             },
             {
-              "valeur": "23,5 mm",
-              "label": "flèche simulée, pour 23,2 mm visés (8°)"
+              "valeur": "8,24°",
+              "label": "mesurés à 270 N, pour 8,23° calculés"
             },
             {
-              "valeur": "87,8 MPa",
-              "label": "contrainte max à 4 × le poids"
+              "valeur": "1 080 N",
+              "label": "tenus sans rupture (4 × le poids)"
             },
             {
-              "valeur": "≈ 6 mois",
-              "label": "durée de vie visée avant remplacement"
+              "valeur": "283 g",
+              "label": "de PLA, imprimé d'une seule pièce"
             }
           ],
           "parties": [
@@ -640,6 +640,378 @@
                 "alt": "Treillis plan de quinze barres violettes et nœuds jaunes"
               },
               "bloc": 2
+            },
+            {
+              "id": "analyse-mouvement",
+              "bloc": 2,
+              "titre": "Au laboratoire d'analyse du mouvement",
+              "module": "Bloc 2, MDSI, analyse quantifiée du mouvement",
+              "date": "09/11/2026",
+              "enBref": "On a testé le pied du Bloc 1 sur un banc de déroulé et enregistré une vraie marche. Le pied réel est 1,9 fois plus souple que notre calcul, et une cheville tourne de 12,2° au pic de l'appui, pas 8°.",
+              "texte": [
+                "Le 9 novembre, on a passé une séance au laboratoire d'analyse du mouvement, avec des caméras Vicon et des plateformes de force. On y a fait deux choses : tester le pied du Bloc 1 chargé à 30 kg sur un banc de déroulé, et enregistrer la marche d'un adulte, pied nu puis avec des pieds prothétiques fixés sous des bottes simulatrices.",
+                "Des marqueurs collés sur la jambe et le pied donnent l'angle de cheville. La plateforme donne la force du sol et son point d'application, qu'on ramène au centre de la cheville pour obtenir le moment. Un programme MATLAB fait ces calculs image par image ; un script Python garde ensuite la phase de chargement, ramène la marche adulte à 30 kg et remet l'angle à zéro au moment nul. Ce dernier point compte : en angle absolu, les courbes sont décalées par la posture et la pose des marqueurs, alors qu'en repartant du moment nul il ne reste que la raideur.",
+                "Le pied du Bloc 1 donne une courbe presque droite, de 2,7 N·m/°, avec 84 % de l'énergie rendue. Notre calcul poutre prévoyait 5,2 N·m/° : le vrai pied est 1,9 fois plus souple. Une coque de 4 mm avec un cœur à 20 % n'est pas une pièce pleine, et la platine et les vis ne sont pas un encastrement parfait.",
+                "La marche, elle, nous a appris ce qu'on aurait dû viser. Ramenée à un enfant de 30 kg, la cheville monte à 48,8 N·m pour 12,2° au pic de l'appui, soit environ 4 N·m/°, en se raidissant progressivement. Nos 8° venaient d'une posture statique ; la marche en demande une fois et demie plus."
+              ],
+              "chiffres": [
+                {
+                  "valeur": "2,7 N·m/°",
+                  "label": "raideur mesurée du pied du Bloc 1"
+                },
+                {
+                  "valeur": "1,9 ×",
+                  "label": "plus souple que le calcul poutre"
+                },
+                {
+                  "valeur": "12,2°",
+                  "label": "angle de cheville au pic de l'appui (enfant 30 kg)"
+                },
+                {
+                  "valeur": "84 %",
+                  "label": "énergie rendue par le pied du Bloc 1"
+                }
+              ],
+              "competences": [
+                "Analyse quantifiée du mouvement",
+                "Mécanique du solide (transport de torseur)",
+                "Traitement de données (MATLAB, Python)",
+                "Lecture critique d'un essai"
+              ],
+              "outils": [
+                "Vicon",
+                "Plateformes de force AMTI",
+                "MATLAB",
+                "Python"
+              ],
+              "livrables": [
+                {
+                  "titre": "Rapport de TP analyse du mouvement",
+                  "statut": "rendu",
+                  "date": "Nov. 2026"
+                }
+              ],
+              "images": [
+                {
+                  "src": "rapport-pied-prothetique/img/banc-rollover-30kg.webp",
+                  "legende": "Le pied du Bloc 1 dans sa chaussure, chargé de 30 kg sur le banc de déroulé, avec ses marqueurs."
+                },
+                {
+                  "src": "rapport-pied-prothetique/img/photo-bottes-2.webp",
+                  "legende": "Marche avec des pieds prothétiques fixés sous des bottes simulatrices."
+                }
+              ]
+            },
+            {
+              "id": "calage-abaqus",
+              "bloc": 2,
+              "titre": "Caler le calcul sur l'essai",
+              "module": "Bloc 2, MDSI, Abaqus",
+              "date": "Nov. 2026",
+              "enBref": "Avant de dessiner un nouveau pied, on a mesuré de combien Abaqus se trompait sur le pied du Bloc 1. L'essai à l'Instron l'a cassé à 756 N : ses couches se sont décollées. C'est ce qui a imposé la nouvelle forme.",
+              "texte": [
+                "Un calcul qui n'a jamais été comparé à un essai ne prouve pas grand-chose. On a donc repris le pied du Bloc 1, celui qu'on avait vraiment testé, et on l'a modélisé sous Abaqus tel qu'il était imprimé : une coque de 4 mm et un cœur en grille. Des scripts relancent le calcul en changeant un seul réglage à la fois (module, épaisseur de coque, frottement, angle, maillage…) : c'est notre banc virtuel.",
+                "Quatre réglages déplacent vraiment la courbe : le module de la coque, son épaisseur, le frottement et la façon dont l'effort arrive sur le pied. Les grands déplacements (NLGEOM) sont indispensables : sans eux, on se trompe de 18 %. Le maillage, lui, ne change pas la flèche mais décide des contraintes.",
+                "Pour trancher, on a testé le pied du Bloc 1 seul, à l'Instron, incliné de 20° sous une plaque. Il a fléchi de 35,6 mm à 270 N, là où le modèle en prévoyait 24,2, puis il a cassé net à 756 N, sous les 1 100 N exigés. Ce ne sont pas les filaments qui ont rompu : au pied de la colonne, la matière était tirée en travers des couches, et à force de fléchir les couches se sont décollées entre elles.",
+                "Cette rupture a fixé le cahier des charges de la nouvelle version : il fallait un pied dont la géométrie limite l'angle, pour que la matière ne soit plus tirée perpendiculairement aux couches."
+              ],
+              "chiffres": [
+                {
+                  "valeur": "756 N",
+                  "label": "rupture du pied du Bloc 1, pour 1 100 N exigés"
+                },
+                {
+                  "valeur": "35,6 mm",
+                  "label": "flèche mesurée à 270 N (24,2 mm calculés)"
+                },
+                {
+                  "valeur": "4",
+                  "label": "réglages qui pèsent vraiment sur la flèche"
+                },
+                {
+                  "valeur": "−18 %",
+                  "label": "d'erreur sans grands déplacements"
+                }
+              ],
+              "competences": [
+                "Calage d'un modèle sur un essai",
+                "Étude de sensibilité",
+                "Automatisation de calculs",
+                "Anisotropie du FDM"
+              ],
+              "outils": [
+                "Abaqus",
+                "Scripts Python",
+                "Instron"
+              ],
+              "livrables": [],
+              "images": [
+                {
+                  "src": "rapport-pied-prothetique/img/instron-bloc1-20deg.webp",
+                  "legende": "Le pied du Bloc 1 monté à 20° sous la plaque de l'Instron."
+                },
+                {
+                  "src": "rapport-pied-prothetique/img/bloc1-casse.webp",
+                  "legende": "Le pied du Bloc 1 après rupture à 756 N : les couches se sont décollées au pied de la colonne."
+                }
+              ],
+              "banniere": {
+                "image": "media/ia/0a486b14.webp",
+                "alt": "Ordinateur portable affichant du code, à côté d'une carte électronique"
+              }
+            },
+            {
+              "id": "refonte",
+              "bloc": 2,
+              "titre": "Redessiner le pied : de la V1 à la Vf",
+              "module": "Bloc 2, COPI et MDSI, conception et Abaqus",
+              "date": "18/11 – 03/12/2026",
+              "enBref": "On est passés d'un pied en L à un pied en C avec une butée. La butée fixe l'angle, la matière fixe la résistance : la Vf tourne de 8,23° à 270 N et ne dépasse pas 63,2 MPa à 1 100 N.",
+              "texte": [
+                "Le pied du Bloc 1 avait trois défauts : un coin colonne-lame trop chargé (environ 150 MPa à 1 100 N), un talon collé à la colonne qui ne fléchissait pas du tout, et des coins vifs qui débordaient de la semelle.",
+                "Les versions V2 à V4 ajoutent un C à l'arrière : le talon fléchit enfin (9,8° à 270 N) et la contrainte descend vers 80 MPa. La V5 « Finesse » est la version charnière : elle ne garde que ce qui travaille, un plateau d'emboîture, le C du talon, et une lame avant qui vient buter sur la semelle vers 8°. Cette butée sépare enfin les deux exigences du cahier des charges : le jeu règle l'angle, la matière règle la résistance.",
+                "Ensuite, on a affiné sous Abaqus avec le modèle complet. On a descendu l'emboîture de 110 à 90 mm pour un pied plus compact (V6). Le calcul a montré que la lame touchait la semelle par son ventre et bloquait le pied dès 45 N : on l'a relevée de 2,75 mm (V7). Puis on a arrondi les arêtes et les coins (V8 et Vf).",
+                "La Vf fait 218 × 90 × 45 mm. Sous Abaqus, elle tourne de 8,23° à 270 N et monte à 63,2 MPa à 1 100 N, sous notre critère de 70 MPa. Le profil reste extrudé pour s'imprimer à plat, filaments dans la longueur."
+              ],
+              "banniere": {
+                "image": "media/ia/eff0ae5a.webp",
+                "alt": "Modèle 3D en cours de conception"
+              },
+              "chiffres": [
+                {
+                  "valeur": "8,23°",
+                  "label": "angle calculé à 270 N (8° visés)"
+                },
+                {
+                  "valeur": "63,2 MPa",
+                  "label": "contrainte max à 1 100 N (critère 70 MPa)"
+                },
+                {
+                  "valeur": "90 mm",
+                  "label": "hauteur, contre 110 mm au Bloc 1"
+                },
+                {
+                  "valeur": "V1 → Vf",
+                  "label": "une architecture en C avec butée"
+                }
+              ],
+              "competences": [
+                "Conception itérative",
+                "Solutions technologiques",
+                "Simulation non linéaire avec contact",
+                "Dessin pour la fabrication additive"
+              ],
+              "outils": [
+                "3DExperience (CATIA)",
+                "Abaqus"
+              ],
+              "livrables": [
+                {
+                  "titre": "Modèle CAO de la Vf (STL, GLB)",
+                  "statut": "rendu",
+                  "date": "Déc. 2026"
+                }
+              ],
+              "images": [
+                {
+                  "src": "rapport-pied-prothetique/img/profils-v1-vf.svg",
+                  "legende": "Profil du pied du Bloc 1 (V1) et du pied final (Vf)."
+                },
+                {
+                  "src": "rapport-pied-prothetique/img/abaqus-2026-12-01_131907.webp",
+                  "legende": "Contraintes dans le pied sous Abaqus, la plaque appuyée sous l'avant-pied."
+                }
+              ],
+              "modele3d": {
+                "src": "rapport-pied-prothetique/data/vf.glb",
+                "fallback": "rapport-pied-prothetique/img/profil-vf.svg",
+                "legende": "Le pied final, la Vf. Faites tourner le modèle à la souris ou au doigt."
+              }
+            },
+            {
+              "id": "metrologie",
+              "bloc": 2,
+              "titre": "Fabrication et contrôle métrologique",
+              "module": "Bloc 2, REPI, fabrication et métrologie",
+              "date": "Déc. 2026",
+              "enBref": "Le pied final s'imprime d'une seule pièce, à plat, en 8 h 36 min pour 283 g de PLA. À la machine à mesurer, ses écarts restent sous 0,65 mm et ses épaisseurs sont conformes.",
+              "texte": [
+                "Le pied s'imprime à plat sur le flanc (orientation YZ), comme l'a montré l'essai de flexion : les filaments suivent la lame et la pièce n'a presque pas besoin de support. Il se fixe sur l'adaptateur standard par quatre vis M5, avec les écrous glissés dans deux poches latérales plutôt que dans des fenêtres qui affaibliraient les parois.",
+                "Dans Cura, il faut 8 h 36 min et 283 g de PLA, avec 4 mm de paroi pleine sur tout le contour et un remplissage à 20 % au cœur. C'est 67 g de plus que le pied du Bloc 1, et 33 g au-dessus des 250 g du cahier des charges : c'est le prix de la résistance qui lui manquait.",
+                "On a ensuite contrôlé la pièce à la machine à mesurer tridimensionnelle, tenue par son adaptateur comme sur la prothèse. Sur quatre courbes du profil, tous les écarts à la CAO restent sous 0,65 mm. Les faces opposées se décalent dans le même sens : les épaisseurs, qui pilotent la flèche, sont donc quasiment conformes. On voit surtout un léger voile de la partie basse, probablement dû au retrait du PLA."
+              ],
+              "banniere": {
+                "image": "media/ia/840bc470.webp",
+                "alt": "Impression du pied en PLA"
+              },
+              "chiffres": [
+                {
+                  "valeur": "283 g",
+                  "label": "masse dans Cura (250 g visés)"
+                },
+                {
+                  "valeur": "8 h 36",
+                  "label": "d'impression, d'une seule pièce"
+                },
+                {
+                  "valeur": "< 0,65 mm",
+                  "label": "écart maximal à la CAO"
+                },
+                {
+                  "valeur": "YZ",
+                  "label": "impression à plat, filaments dans la lame"
+                }
+              ],
+              "competences": [
+                "Préparation d'impression",
+                "Métrologie tridimensionnelle",
+                "Analyse d'écarts"
+              ],
+              "outils": [
+                "Ultimaker Cura",
+                "Machine à mesurer tridimensionnelle (Renishaw)"
+              ],
+              "livrables": [
+                {
+                  "titre": "Rapport de métrologie (MMT)",
+                  "statut": "rendu",
+                  "date": "Déc. 2026"
+                }
+              ],
+              "images": [
+                {
+                  "src": "rapport-pied-prothetique/img/vf-imprime-34.webp",
+                  "legende": "Le pied final imprimé en PLA."
+                },
+                {
+                  "src": "rapport-pied-prothetique/img/mmt-vue-generale.webp",
+                  "legende": "Le pied à la machine à mesurer, tenu par son adaptateur comme sur la prothèse."
+                },
+                {
+                  "src": "rapport-pied-prothetique/img/cura-vf-plateau.webp",
+                  "legende": "Le pied final dans Cura, à plat sur le plateau."
+                }
+              ]
+            },
+            {
+              "id": "essai-pied",
+              "bloc": 2,
+              "titre": "Les essais du pied final",
+              "module": "Bloc 2, MDSI, essais",
+              "date": "07/12/2026",
+              "enBref": "Le 7 décembre, le pied final a tourné de 8,24° à 270 N, pour 8,23° calculés, et tenu 1 080 N sans rupture. Le calcul prévoit enfin l'essai.",
+              "texte": [
+                "On a testé le pied final à l'Instron, avec le même montage que celui du Bloc 1 : incliné de 20° sous une plaque qui descend. Une première charge à 270 N, le poids de l'enfant, puis une recharge jusqu'à 1 080 N, quatre fois son poids.",
+                "À 270 N, il fléchit de 22,44 mm, soit 8,24°, pour 22,42 mm et 8,23° calculés. Il tient 1 080 N sans rupture ni chute d'effort, à 33,4 mm, quand le pied du Bloc 1 cassait à 756 N. On voit nettement trois pentes : butée ouverte, butée qui se ferme, butée en appui. Il rend 92 % de l'énergie sur le cycle à 270 N.",
+                "Au banc de déroulé, comparé à une vraie cheville, le résultat est plus nuancé. Le pied tient le moment d'un enfant avec beaucoup de marge, mais il est souple puis bute d'un coup, et tourne moins qu'une cheville au pic de l'appui : 10,9° pour 12,2°. Il ne rend aussi que 64 % de l'énergie, parce qu'il en stocke peu et que la butée frotte à sa fermeture.",
+                "Dernière nuance : si l'on tient compte de la pointure de l'enfant en plus de sa masse, la cheville cible devient plus souple, et le pied final se retrouve plus raide qu'elle. Toute conclusion sur la raideur dépend de la façon dont on passe de l'adulte à l'enfant."
+              ],
+              "banniere": {
+                "image": "media/ia/45638d62.webp",
+                "alt": "Pied prothétique imprimé"
+              },
+              "chiffres": [
+                {
+                  "valeur": "8,24°",
+                  "label": "mesurés à 270 N, pour 8,23° calculés"
+                },
+                {
+                  "valeur": "1 080 N",
+                  "label": "tenus sans rupture (756 N au Bloc 1)"
+                },
+                {
+                  "valeur": "92 %",
+                  "label": "de l'énergie rendue à l'Instron"
+                },
+                {
+                  "valeur": "10,9°",
+                  "label": "au banc de déroulé, pour 12,2° qu'atteint une cheville"
+                }
+              ],
+              "competences": [
+                "Essai mécanique instrumenté",
+                "Comparaison calcul / essai",
+                "Analyse critique"
+              ],
+              "outils": [
+                "Instron",
+                "Banc de déroulé",
+                "Python"
+              ],
+              "livrables": [
+                {
+                  "titre": "Rapport d'essais du 7 décembre",
+                  "statut": "rendu",
+                  "date": "Déc. 2026"
+                }
+              ],
+              "images": [
+                {
+                  "src": "rapport-pied-prothetique/img/angle-270n-avant-apres.webp",
+                  "legende": "Angle sous 270 N : au Bloc 1, chaque outil donnait un chiffre différent ; pour le pied final, calcul et essai se rejoignent."
+                },
+                {
+                  "src": "rapport-pied-prothetique/img/ros-bloc1-bloc2-cible.webp",
+                  "legende": "Courbes moment–angle du pied du Bloc 1, du pied final et d'une cheville d'enfant."
+                }
+              ]
+            },
+            {
+              "id": "presentation-finale",
+              "bloc": 2,
+              "titre": "Soutenance finale et bilan",
+              "module": "Soutenance du Bloc 2",
+              "date": "10/12/2026",
+              "enBref": "Le pied final remplit le cahier des charges qu'on s'était fixé. Mais ce cahier des charges est à revoir : un angle seul ne suffit pas à décrire une cheville qui marche.",
+              "texte": [
+                "On a présenté le projet le 10 décembre, à deux voix. Le pied final atteint ce qu'on lui demandait : 8,24° mesurés à 270 N pour 8° visés, 1 080 N tenus sans rupture, et un modèle Abaqus calé qui prévoit l'essai à 0,01° près.",
+                "Les limites sont claires. La résistance n'est validée qu'en statique : la fatigue, environ 450 000 pas en six mois, n'est pas testée. Le talon n'est vérifié que sur le modèle simplifié. Et surtout, le pied tourne moins qu'une cheville au pic de l'appui, puis bute d'un coup : l'enfant sentirait ce changement de raideur comme une bosse au milieu du pas.",
+                "Ce demi-échec vient du cahier des charges. Nos 8° venaient d'une posture statique, pas de la marche. Si c'était à refaire, on partirait de la courbe moment–angle de la cheville dès le Bloc 1, avec un critère de raideur qui augmente régulièrement, plutôt qu'un seul point à 270 N.",
+                "Ce qu'on retient surtout, c'est la démarche : un calcul n'est fiable que si on connaît ses hypothèses et qu'on l'a comparé à un essai. Pour la suite, la piste la plus intéressante est un avant-pied interchangeable : garder le plateau et le C, et réimprimer seulement la lame quand l'enfant grandit."
+              ],
+              "banniere": {
+                "image": "media/ia/0d3b196f.webp",
+                "alt": "Plans et pièces posés sur une table"
+              },
+              "chiffres": [
+                {
+                  "valeur": "Atteint",
+                  "label": "8° à 270 N (8,24° mesurés)"
+                },
+                {
+                  "valeur": "Atteint",
+                  "label": "résistance à 4 × P (1 080 N tenus)"
+                },
+                {
+                  "valeur": "À revoir",
+                  "label": "raideur pendant la marche"
+                },
+                {
+                  "valeur": "À faire",
+                  "label": "essai de fatigue"
+                }
+              ],
+              "competences": [
+                "Présentation orale",
+                "Esprit critique",
+                "Retour d'expérience"
+              ],
+              "outils": [
+                "PowerPoint"
+              ],
+              "livrables": [
+                {
+                  "titre": "Soutenance finale (10 min)",
+                  "statut": "rendu",
+                  "date": "10/12/2026"
+                },
+                {
+                  "titre": "Rapport complet en ligne",
+                  "statut": "rendu",
+                  "date": "13/12/2026"
+                }
+              ],
+              "images": []
             }
           ],
           "plan": {
@@ -679,15 +1051,15 @@
                 "id": "E",
                 "x": 85.9,
                 "y": 61.0,
-                "label": "Flèche de 23,5 mm en pointe en simulation, pour 23,2 mm visés",
-                "partie": "cao"
+                "label": "Flèche de 23,5 mm en simulation au Bloc 1 ; le vrai pied s'est montré 1,9 fois plus souple",
+                "partie": "analyse-mouvement"
               },
               {
                 "id": "F",
                 "x": 12.8,
                 "y": 77.3,
-                "label": "Talon pas encore dessiné : prévu au Bloc 2",
-                "partie": "bilan"
+                "label": "Talon collé à la colonne, qui ne fléchit pas : corrigé au Bloc 2 par la forme en C",
+                "partie": "refonte"
               }
             ]
           },
@@ -769,7 +1141,7 @@
           "phare": true,
           "blocs": {
             "1": "Du besoin au premier pied dimensionné, jusqu'à la soutenance du 17 octobre",
-            "2": "Du dessin à la vraie pièce, jusqu'au 8 décembre"
+            "2": "Calcul calé sur l'essai, nouveau pied et essais, jusqu'à la soutenance du 10 décembre"
           },
           "recitCourt": {
             "titre": "Concevoir un produit, du besoin à la pièce",
@@ -807,118 +1179,13 @@
                 "titre": "Fabriquer et recommencer",
                 "image": "media/ia/45638d62.webp",
                 "alt": "Rendu du pied en PLA violet",
-                "texte": "On imprime, on mesure, on teste, puis on corrige. Un pied qu'on réimprime à chaque pointure.",
-                "partie": "bilan"
+                "texte": "On imprime, on mesure, on teste, puis on corrige. Le pied final tient 8,24° à 270 N et 1 080 N sans rupture.",
+                "partie": "essai-pied"
               }
             ]
           },
-          "partiesAVenir": [
-            {
-              "id": "metrologie",
-              "bloc": 2,
-              "titre": "Métrologie et réglages d'impression",
-              "module": "Bloc 2, métrologie",
-              "date": "Nov. 2026",
-              "enBref": "À compléter : l'écart mesuré entre la CAO et la pièce imprimée, et les réglages retenus.",
-              "texte": [
-                "À compléter : comment on a mesuré les pièces imprimées, les écarts trouvés par rapport à la CAO et les paramètres d'impression corrigés."
-              ],
-              "banniere": {
-                "image": "media/ia/840bc470.webp",
-                "alt": "Impression du pied en PLA"
-              },
-              "chiffres": [],
-              "competences": [],
-              "outils": [],
-              "livrables": [
-                {
-                  "titre": "Rapport de métrologie",
-                  "statut": "a-venir",
-                  "date": ""
-                }
-              ],
-              "images": []
-            },
-            {
-              "id": "essai-pied",
-              "bloc": 2,
-              "titre": "Impression et essai du premier pied",
-              "module": "Bloc 2, essais",
-              "date": "Nov. – déc. 2026",
-              "enBref": "À compléter : ce que l'essai du premier pied imprimé a montré.",
-              "texte": [
-                "À compléter : le montage d'essai, la charge appliquée, la flèche mesurée comparée au calcul, et ce qui a cédé ou tenu."
-              ],
-              "banniere": {
-                "image": "media/ia/45638d62.webp",
-                "alt": "Pied prothétique imprimé"
-              },
-              "chiffres": [],
-              "competences": [],
-              "outils": [],
-              "livrables": [
-                {
-                  "titre": "Rapport d'essai",
-                  "statut": "a-venir",
-                  "date": ""
-                }
-              ],
-              "images": []
-            },
-            {
-              "id": "refonte",
-              "bloc": 2,
-              "titre": "Talon, formes et allègement",
-              "module": "Bloc 2, conception",
-              "date": "Nov. – déc. 2026",
-              "enBref": "À compléter : le talon ajouté, les formes arrondies et la masse gagnée.",
-              "texte": [
-                "À compléter : le dessin du talon pour la dorsiflexion, les formes arrondies, et l'allègement en éloignant la matière de la fibre neutre."
-              ],
-              "banniere": {
-                "image": "media/ia/eff0ae5a.webp",
-                "alt": "Modèle 3D en cours de conception"
-              },
-              "chiffres": [],
-              "competences": [],
-              "outils": [],
-              "livrables": [
-                {
-                  "titre": "Nouvelle version CAO",
-                  "statut": "a-venir",
-                  "date": ""
-                }
-              ],
-              "images": []
-            },
-            {
-              "id": "presentation-finale",
-              "bloc": 2,
-              "titre": "Présentation finale du Bloc 2",
-              "module": "Soutenance",
-              "date": "08/12/2026",
-              "enBref": "À compléter : le bilan du Bloc 2 et la suite.",
-              "texte": [
-                "À compléter : ce qui a été présenté le 8 décembre, les retours du jury et les pistes pour la suite."
-              ],
-              "banniere": {
-                "image": "media/ia/0d3b196f.webp",
-                "alt": "Plans et pièces posés sur une table"
-              },
-              "chiffres": [],
-              "competences": [],
-              "outils": [],
-              "livrables": [
-                {
-                  "titre": "Présentation finale Bloc 2",
-                  "statut": "a-venir",
-                  "date": "08/12/2026"
-                }
-              ],
-              "images": []
-            }
-          ],
-          "_aide": "Parties publiées : 'parties'. Parties du Bloc 2 en préparation : 'partiesAVenir' (invisibles, aperçu sur #apercu-s1-pied-prothetique). Pour publier une partie : la compléter puis la déplacer de 'partiesAVenir' vers 'parties', à la bonne place."
+          "partiesAVenir": [],
+          "_aide": "Parties publiées : 'parties'. Parties en préparation : 'partiesAVenir' (invisibles, aperçu sur #apercu-s1-pied-prothetique)."
         }
       ],
       "debut": "2026-09-01",
