@@ -19,6 +19,7 @@
 <body>
 <div id="progress"></div>
 <header class="top"><div class="in"><a class="brand" href="../">Yann Leduc<span>.</span> Victor Bulliard<span>.</span></a><a class="back" href="../#s1-pied-prothetique">← Retour au projet</a></div></header>
+
 <div class="hero">
   <div class="eyebrow">Arts et Métiers · PGE alternance, 1<sup>re</sup> année · Rapport de projet, Blocs 1 et 2</div>
   <h1>Pied prothétique pour enfant en fabrication additive</h1>
@@ -32,7 +33,7 @@
   <span class="num">00</span>
   <h2>Comment lire ce rapport</h2>
   <p>Ce rapport remplace le rapport écrit du projet. Il suit le fil du projet dans l'ordre où on l'a vécu : le besoin, le dimensionnement, le premier pied, sa fabrication et son contrôle, l'essai, puis tout le travail aux éléments finis qui nous a menés au pied final, la Vf. Les versions sont numérotées de V1, le pied testé au Bloc 1, à Vf, la version finale. Chaque partie porte les matières qu'elle mobilise : COPI (Concevoir-produit), MATI (Matériaux), REPI (Réaliser-produit) et MDSI (Mécanique des solides indéformables), et le tableau ci-dessous renvoie directement aux critères de la grille d'évaluation.</p>
-  <p>On a essayé d'être honnêtes sur ce qui n'a pas marché. Les encadrés jaunes « Regard critique » disent ce qu'on remet en cause dans notre propre travail, et les encadrés en pointillés signalent ce qui sera complété après les essais du 7 décembre.</p>
+  <p>On a essayé d'être honnêtes sur ce qui n'a pas marché. Les encadrés jaunes « Regard critique » disent ce qu'on remet en cause dans notre propre travail.</p>
   <div class="tablewrap"><table class="jury">
     <thead><tr><th>Matière</th><th>Ce qui est évalué</th><th>Où le trouver</th></tr></thead>
     <tbody>
@@ -128,7 +129,7 @@
   <span class="num">02</span>
   <h2>Démarche et planning du semestre</h2>
   <div class="ue"><span class="proj">Fil rouge</span></div>
-  <p>On n'a pas découpé le projet en « ta partie, ma partie ». On a tout fait à deux, parce que le jury peut interroger chacun de nous sur tout le projet, et surtout parce que les choix sont trop liés pour être séparés : l'épaisseur de paroi vient du TP de flexion, qui vient du choix du procédé, qui conditionne le calcul aux éléments finis. Le planning ci-dessous montre les grandes étapes. Les barres pâles sont ce qui reste à faire.</p>
+  <p>On n'a pas découpé le projet en « ta partie, ma partie ». On a tout fait à deux, parce que le jury peut interroger chacun de nous sur tout le projet, et surtout parce que les choix sont trop liés pour être séparés : l'épaisseur de paroi vient du TP de flexion, qui vient du choix du procédé, qui conditionne le calcul aux éléments finis. Le planning ci-dessous montre les grandes étapes.</p>
   <figure><div data-planning></div>
     <figcaption>Planning du semestre. Couleurs : violet COPI, vert MATI, bleu REPI, orange MDSI, gris projet. Losanges : jalons.</figcaption></figure>
   <p>La démarche suit un V assez classique. On part du besoin, on dimensionne avec un modèle simple (la poutre), on choisit le matériau et le procédé, on dessine et on simule. Ensuite on fabrique, on mesure la pièce et on l'essaie. L'essai sert à recaler le modèle numérique, et c'est ce modèle recalé qui sert à redessiner le pied. Ce dernier point est la vraie logique du Bloc 2 : on ne s'est pas servi d'Abaqus pour faire de jolies images, mais pour avoir un outil dont on connaît la précision avant de lui faire confiance sur une nouvelle forme.</p>
@@ -269,7 +270,7 @@
     <figure><img src="img/cura-bloc1-plateau.webp" alt="Pied du Bloc 1 dans Cura, posé à plat sur le plateau" loading="lazy"><figcaption><b>Figure 6.5.</b> Le pied du Bloc 1 tranché dans Cura, lui aussi posé flanc à plat : 6 h 26 min, 216 g, 27,37 m de filament.</figcaption></figure>
     <figure><img src="img/cura-bloc1-remplissage.webp" alt="Pied du Bloc 1 dans Cura en cours de couches, remplissage visible" loading="lazy"><figcaption><b>Figure 6.6.</b> Le même pied vu en cours de couches : mêmes parois rouges et vertes sur le contour, même grille à 20 % au cœur, et les deux logements d'écrous sous le plateau de la colonne.</figcaption></figure>
   </div>
-  <div class="todo"><p>Difficultés rencontrées à l'impression (warping, reprise de couche, ébavurage, perçages repris au foret ou non), et masse réelle pesée sur la balance pour la comparer aux 283 g de Cura.</p></div>
+  
   <div class="crit"><p>Le serrage des vis est un point qu'on a peu étudié. Dans tous nos calculs, la face d'emboîture est parfaitement encastrée. En réalité, quatre vis M5 dans du PLA, avec du jeu dans les perçages, laissent un peu bouger la pièce, et un serrage trop fort peut écraser le PLA sous les têtes de vis. Pour les essais, on met des rondelles et on serre modérément. Un modèle « niveau 2 » avec l'adaptateur, les vis et leur précharge (bolt load) dans Abaqus serait la suite logique.</p></div>
 </section>
 
@@ -406,7 +407,7 @@
   <p>Pour les éléments, on a commencé par des tétraèdres linéaires (C3D4) pour un premier maillage grossier, puis on est passés aux tétraèdres quadratiques C3D10, et à leur variante C3D10M, conseillée quand il y a du contact. Un tétraèdre linéaire a une déformation constante dans tout l'élément : en flexion, avec une ou deux couches d'éléments dans l'épaisseur d'une paroi de 4 mm, il est beaucoup trop raide. Le quadratique représente une déformation qui varie linéairement, ce qui suffit pour la flexion avec 3 à 4 éléments dans l'épaisseur. La licence de l'école limite chaque modèle à 250 000 nœuds, ce qui nous a obligés à raffiner seulement là où ça travaille (2 mm partout, 1 à 1,5 mm sous la semelle), et à prévoir un demi-pied avec une condition de symétrie si besoin.</p>
   <p>Le nom de l'élément se lit comme une fiche : C pour continuum (un élément de volume), 3D, 10 nœuds (les quatre sommets du tétraèdre et un nœud au milieu de chaque arête, d'où le comportement quadratique), et M pour « modifié », une formulation qui répartit mieux les efforts de contact sur les nœuds. Pour NLGEOM (encadré sous le tableau 9.1), on précise juste que les déformations du PLA restent petites : ce sont les déplacements qui sont grands, la lame tourne et le point de contact avance sous la semelle. Abaqus résout chaque petit pas de charge par la méthode de Newton-Raphson.</p>
   <p>Pour le maillage, on a vérifié deux choses séparément. La flèche converge vite : elle ne bouge plus que de 0,3 % dès une taille de 4 mm, c'est une grandeur globale qui dépend de la raideur de toute la pièce. La contrainte maximale, elle, ne converge pas : 65, 79, 101 puis 104 MPa à chaque raffinement, parce qu'elle se lit au point de contact ou dans un angle vif, là où la solution théorique tend vers l'infini. On la lit donc à 2 ou 3 mm de ce point. C'est le principe de Saint-Venant : loin du point d'application, la façon exacte dont l'effort est appliqué ne change plus la contrainte. À l'inverse, avec des éléments linéaires, la contrainte était environ deux fois trop faible, parce que l'élément trop raide se déforme mal.</p>
-  <div class="crit"><p>On a choisi de calculer la coque de 4 mm seule, sans le cœur. C'est le cas le plus défavorable : on suppose que le remplissage ne porte rien. Si la coque seule passe, la vraie pièce passe avec de la marge. C'est un choix prudent pour la résistance, mais il rend le pied calculé un peu plus souple que le vrai, donc il biaise l'angle à 270 N vers le haut. Le calcul avec le cœur à 203 MPa n'a pas encore été lancé.</p></div>
+  <div class="crit"><p>On a choisi de calculer la coque de 4 mm seule, sans le cœur. C'est le cas le plus défavorable : on suppose que le remplissage ne porte rien. Si la coque seule passe, la vraie pièce passe avec de la marge. C'est un choix prudent pour la résistance, mais il rend le pied calculé un peu plus souple que le vrai, donc il biaise l'angle à 270 N vers le haut. On n'a pas eu le temps de lancer le calcul avec le cœur à 203 MPa.</p></div>
 </section>
 
 <section class="part" id="calage">
@@ -499,7 +500,7 @@
       <tr class="good"><td>V8</td><td>Congés R1,5 sur les arêtes des flancs</td><td class="n">8,23°</td><td class="n">—</td><td class="n">63,2 MPa</td><td>Plus d'arêtes vives au contact de la butée</td></tr>
       <tr class="good"><td><b>Vf</b></td><td>Haut du talon refait (paroi droite, R6), coins R15 à l'avant et à l'arrière</td><td class="n">8,23°</td><td class="n">—</td><td class="n">≈ 63 MPa</td><td><b>Version finale</b> : lame et butée identiques à la V8</td></tr>
     </tbody>
-    <caption>Tableau 11.1. Versions du pied. V1 à V5 : Abaqus, modèle simplifié linéaire (pièce pleine jusqu'à la V4, coque 4 mm + grille 20 % pour la V5). V6 à Vf : Abaqus 3D, NLGEOM, coque seule ; le talon de ces versions n'a pas encore été calculé sous Abaqus. Vf : mêmes valeurs que la V8, seule l'emboîture change.</caption>
+    <caption>Tableau 11.1. Versions du pied. V1 à V5 : Abaqus, modèle simplifié linéaire (pièce pleine jusqu'à la V4, coque 4 mm + grille 20 % pour la V5). V6 à Vf : Abaqus 3D, NLGEOM, coque seule ; le talon de ces versions n'a pas été calculé sous Abaqus. Vf : mêmes valeurs que la V8, seule l'emboîture change.</caption>
   </table></div>
   <div class="note">
     <p><b>Pourquoi la forme a changé deux fois.</b></p>
@@ -566,8 +567,8 @@
     <figure><img src="img/abaqus-2026-12-01_165410.webp" alt="V8 contrainte principale maximale" loading="lazy"><figcaption><b>Figure 12.3b.</b> V8 à 1 100 N, contrainte principale maximale : +63,2 MPa de traction sous la semelle, en avant du bord de la plaque.</figcaption></figure>
     <figure><img src="img/abaqus-2026-12-01_171416.webp" alt="Zoom sur le contact de la butée" loading="lazy"><figcaption><b>Figure 12.4.</b> Zoom sur la butée : la lame appuie sur la semelle par une ligne, et le maximum de compression se trouve aux deux bords de cette ligne.</figcaption></figure>
   </div>
-  <p>Reste la compression locale de −143 MPa au contact de la butée, avec une pression de contact de 88 MPa. Elle ne touche que deux ou trois éléments, au bord de la ligne de contact, sur les congés. C'est le cas typique d'un cylindre qui appuie sur un plan : en théorie, la pression au bord d'un contact sur une arête est infinie, et la valeur calculée dépend surtout de la taille des mailles. Physiquement, le PLA imprimé commence à se plastifier en compression vers 60 à 80 MPa. Au pire, on aura une petite marque blanche sur la semelle à cet endroit, pas une rupture. On la regardera après l'essai. C'est de cet essai que découleront peut-être des axes d'amélioration, à commencer par ce résultat presque aberrant, qui ne repose que sur deux éléments isolés en compression.</p>
-  <div class="crit"><p>Tous ces calculs sont en coque seule et avec E = 2 894 MPa, la valeur du TD, alors que le TP mesure 2 986 MPa en YZ. Le cœur à 203 MPa n'a jamais été ajouté, ni le cas talon (charge inclinée de 15° vers l'arrière) sous Abaqus : le talon n'est validé que sur le modèle simplifié (9,8° à 270 N). Et surtout, ce modèle n'a pas encore été recalé sur un essai. C'est pour ça que la partie 10 existe : les réglages qu'on y retiendra seront réappliqués à la Vf, et c'est ce calcul-là qui fera foi.</p></div>
+  <p>Reste la compression locale de −143 MPa au contact de la butée, avec une pression de contact de 88 MPa. Elle ne touche que deux ou trois éléments, au bord de la ligne de contact, sur les congés. C'est le cas typique d'un cylindre qui appuie sur un plan : en théorie, la pression au bord d'un contact sur une arête est infinie, et la valeur calculée dépend surtout de la taille des mailles. Physiquement, le PLA imprimé commence à se plastifier en compression vers 60 à 80 MPa. Au pire, on aura une petite marque blanche sur la semelle à cet endroit, pas une rupture. C'est un résultat presque aberrant, qui ne repose que sur deux éléments isolés en compression, et l'essai à 1 080 N n'a montré ni rupture ni chute d'effort.</p>
+  <div class="crit"><p>Tous ces calculs sont en coque seule et avec E = 2 894 MPa, la valeur du TD, alors que le TP mesure 2 986 MPa en YZ. Le cœur à 203 MPa n'a jamais été ajouté, ni le cas talon (charge inclinée de 15° vers l'arrière) sous Abaqus : le talon n'est validé que sur le modèle simplifié (9,8° à 270 N). Ces calculs reprennent les réglages retenus au calage de la partie 10, et c'est l'essai du 7 décembre qui les valide (partie 13).</p></div>
 </section>
 
 <section class="part" id="deplacement">
@@ -683,7 +684,7 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Priorité</th><th>Essai ou calcul</th><th>Ce qu'on en attend</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Vf avec le cœur à 203 MPa, réglages recalés</td><td>L'angle et la contrainte de la vraie pièce, à comparer à l'essai de lundi</td></tr>
+      <tr><td>1</td><td>Vf avec le cœur à 203 MPa, réglages recalés</td><td>L'angle et la contrainte de la vraie pièce, à comparer à l'essai du 7 décembre</td></tr>
       <tr><td>1</td><td>Frottement au plan incliné : éprouvette PLA imprimée sur la plaque du banc, 5 répétitions</td><td>Le μ statique réel, μ = tan(angle de glissement), au lieu de la plage 0,35–0,57</td></tr>
       <tr><td>1</td><td>Angle du banc mesuré à l'inclinomètre</td><td>Savoir si on est à 20 ± 0,1° ou à 20 ± 1°</td></tr>
       <tr><td>2</td><td>Cas talon de la Vf sous Abaqus (15° vers l'arrière, 270 et 1 100 N)</td><td>Valider les 10° de talon, aujourd'hui vus seulement sur le modèle simplifié</td></tr>
