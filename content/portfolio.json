@@ -692,6 +692,7 @@
             ]
           },
           "titreCourt": "Pied prothétique imprimé en 3D",
+          "rapport": "rapport-pied-prothetique/",
           "hero": {
             "image": "media/ia/45638d62.webp",
             "alt": "Rendu du pied prothétique, version A, en PLA violet",

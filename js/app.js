@@ -531,7 +531,7 @@
       figs(p.chiffres) +
       (p.recit && p.recitSurPage ? storyHTML(p.recit, base) : "") +
       planHTML(p, base) +
-      '<div class="modebar"><span class="lbl">Niveau de lecture</span><div class="seg" role="group" aria-label="Niveau de lecture"><button type="button" data-mode="court">Version 2 minutes</button><button type="button" data-mode="detail">Version détaillée</button></div></div>' +
+      '<div class="modebar"><span class="lbl">Niveau de lecture</span><div class="seg" role="group" aria-label="Niveau de lecture"><button type="button" data-mode="court">Version 2 minutes</button><button type="button" data-mode="detail">Version détaillée</button>' + (p.rapport ? '<a class="seg-link" href="' + esc(p.rapport) + '">Rapport complet</a>' : "") + '</div></div>' +
       '<div class="proj-layout" id="proj-layout"><nav class="steps" aria-label="Étapes du projet"><span class="lbl">Étapes du projet</span>' + steps + "</nav>" +
       '<div class="parts">' + (p.parties || []).map(function (pa, i) {
         var band = "";

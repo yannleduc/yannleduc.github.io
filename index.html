@@ -275,6 +275,8 @@ main { padding-bottom: 104px; }
 .seg { display: inline-flex; border: 1.5px solid var(--accent); border-radius: 999px; padding: 3px; background: #fff; }
 .seg button { font: 600 15px var(--font-body); border: 0; background: transparent; color: var(--accent); padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg .seg-link { font: 600 15px var(--font-body); color: var(--accent); padding: 7px 16px; border-radius: 999px; text-decoration: none; text-align: center; border-left: 1px solid var(--rule); transition: background .25s var(--ease), color .25s var(--ease); }
+.seg .seg-link:hover, .seg .seg-link:focus-visible { background: var(--accent); color: #fff; }
 .bref { display: none; font-size: 19.5px; max-width: 60ch; }
 .court .bref { display: block; }
 .court .txt, .court .tags, .court .deliv, .court .gallery .shot:not(:first-child), .court .viewer { display: none !important; }
@@ -585,7 +587,7 @@ footer { padding-bottom: 36px; }
   .plan-fig { margin: 0 -18px; border-radius: 0; border-left: 0; border-right: 0; padding: 12px; }
   .legend a { padding: 10px 8px; min-height: 44px; }
   .modebar { margin-top: 64px; }
-  .seg { width: 100%; } .seg button { flex: 1; padding: 9px 8px; }
+  .seg { width: 100%; } .seg button, .seg .seg-link { flex: 1; padding: 9px 8px; }
   .part-ban { margin: 0 -18px 22px; border-radius: 0; }
   .parts { gap: 72px; }
   .calc { margin: 0 -18px; border-radius: 0; padding: 22px 18px; }
